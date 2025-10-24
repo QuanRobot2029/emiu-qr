@@ -1,0 +1,136 @@
+/* Thêm các hiệu ứng động */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulsate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+body {
+    /* Dùng font chữ đẹp, dễ đọc hơn */
+    font-family: 'Arial', sans-serif;
+    
+    /* Nền gradient hồng tím lãng mạn */
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0, #e1bee7);
+    
+    color: #444; /* Chữ màu tối hơn cho dễ đọc */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+}
+
+#card, #win-message {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 400px;
+    
+    /* Hiệu ứng xuất hiện */
+    animation: fadeIn 0.5s ease-out;
+}
+
+h1 {
+    /* Sử dụng font chữ viết tay đã tải */
+    font-family: 'Pacifico', cursive;
+    color: #e91e63; /* Màu hồng đậm */
+    font-size: 2.5rem; /* 1rem = 16px */
+    margin-top: 0;
+}
+
+/* Làm cho trái tim "đập" */
+.heart-icon {
+    display: inline-block;
+    animation: pulsate 1.5s infinite;
+}
+
+#win-message h2 {
+    font-family: 'Pacifico', cursive;
+    color: #e91e63;
+    font-size: 2.2rem;
+}
+
+button {
+    background-color: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px; /* Bo tròn nút */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Hiệu ứng mượt mà */
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+}
+
+button:hover {
+    background-color: #c2185b;
+    /* Hiệu ứng nút "nảy" lên khi di chuột */
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.5);
+}
+
+/* --- PHẦN GAME --- */
+#game-container {
+    text-align: center;
+    animation: fadeIn 0.5s ease-out; /* Thêm hiệu ứng */
+}
+
+#game-area {
+    width: 90vw;
+    height: 70vh;
+    border: 3px solid #e91e63; /* Viền dày hơn */
+    background: #fff;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#score-board {
+    font-size: 24px;
+    color: #c2185b;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    cursor: pointer;
+    user-select: none;
+    animation: fall linear 5s;
+}
+
+@keyframes fall {
+    0% {
+        top: -40px;
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    100% {
+        top: 100%;
+        opacity: 0.8;
+        /* Thêm hiệu ứng tim xoay khi rơi */
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none;
+}
